@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/main/nylo.jpg" type="image/jpeg">
 </head>
 <body>
+<div id="particles-js" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></div>
 <header>
   <h1>Daylorex Characters</h1>
 </header>
@@ -36,5 +37,23 @@
 <footer style="text-align:center; padding:1rem; font-size:0.9rem;">
   <p>Legacy site preserved <a href="legacy-index.html">here</a>.</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+particlesJS('particles-js',
+  {
+    "particles": {
+      "number": {"value": 80, "density": {"enable": true, "value_area": 800}},
+      "color": {"value": "#ff6ea1"},
+      "shape": {"type": "circle"},
+      "opacity": {"value": 0.5},
+      "size": {"value": 3},
+      "move": {"enable": true, "speed": 2}
+    },
+    "interactivity": {
+      "detect_on": "canvas",
+      "events": {"onhover": {"enable": true, "mode": "repulse"}}
+    }
+  });
+</script>
 </body>
 </html>
