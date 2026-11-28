@@ -1,0 +1,39 @@
+/* Minimal stylesheet for lightweight main page */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fafafa;
+  color: #333;
+}
+
+header {
+  background-image: url('assets/main/nylo.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-shadow: 0 0 5px rgba(0,0,0,0.7);
+}
+header h1 {font-size: 3rem; margin: 0;}
+
+section.characters {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+section.characters .card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+}
+section.characters .card img {width: 100%; height: auto;}
+section.characters .card h2 {margin: 0.5rem 0; font-size: 1.25rem;}
+section.characters .card p {padding: 0 0.5rem; font-size: 0.9rem;}
