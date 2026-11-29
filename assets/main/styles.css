@@ -107,8 +107,11 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
 /* card image */
 .card-image-wrap{position:relative;overflow:hidden;height:280px;}
 .card-image-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(0.75) saturate(1.1);
-  transition:transform 0.5s,filter 0.5s;}
+  transition:transform 0.5s,filter 0.5s;
+  -webkit-user-select:none;user-select:none;pointer-events:none;-webkit-touch-callout:none;}
 .hero-card:hover .card-image-wrap img{transform:scale(1.08);filter:brightness(0.9) saturate(1.3);}
+/* Transparent shield overlay on images */
+.card-image-wrap::after{content:"";position:absolute;inset:0;z-index:2;background:transparent;}
 
 /* HUD tags */
 .card-hud{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:0.5rem 0.8rem;
