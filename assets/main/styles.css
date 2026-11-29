@@ -59,7 +59,17 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
   background:rgba(5,5,8,0.85);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
 }
-.nav-logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.4rem;color:var(--cyan);letter-spacing:0.15em;}
+.nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
 .nav-links{list-style:none;display:flex;gap:2rem;}
 .nav-links a{text-decoration:none;color:var(--text-dim);font-family:'Orbitron',sans-serif;font-size:0.75rem;letter-spacing:0.12em;
   transition:color 0.3s,text-shadow 0.3s;}
