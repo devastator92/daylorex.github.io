@@ -1,9 +1,0 @@
-<Files ~ "^\.(htaccess|htpasswd)$">
-deny from all
-</Files>
-DirectoryIndex index
-order deny,allow
-RewriteEngine on
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}\ -f
-RewriteRule ^(.*)$ $1 
