@@ -1,59 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daylorex • Characters</title>
+  <title>DAYLOREX · CYBERPAW DIVISION</title>
   <link rel="stylesheet" href="assets/main/styles.css">
-  <link rel="icon" href="assets/main/nylo.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/main/rexus.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="particles-js" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></div>
-<header>
-  <h1>Daylorex Characters</h1>
+
+<!-- Particles background -->
+<div id="particles-js"></div>
+
+<!-- Scan‑line overlay -->
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav class="cyber-nav">
+  <div class="nav-logo glitch" data-text="DAYLOREX">DAYLOREX</div>
+  <ul class="nav-links">
+    <li><a href="#heroes">HÉROES</a></li>
+    <li><a href="#lore">LORE</a></li>
+    <li><a href="legacy-index.html">LEGACY</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-subtitle">// CYBERPAW DIVISION — FURRY OPERATIVES //</p>
+    <h1 class="hero-title glitch" data-text="DAYLOREX">DAYLOREX</h1>
+    <p class="hero-tagline">Cuatro agentes. Una misión. <span class="neon-pink">Sin límites.</span></p>
+    <a href="#heroes" class="cta-btn">CONOCE AL ESCUADRÓN</a>
+  </div>
+  <div class="hero-gradient"></div>
 </header>
-<section class="characters">
-  <div class="card">
-    <img src="assets/main/nylo.jpg" alt="Nylo">
-    <h2>Nylo</h2>
-    <p>Nylo is a young adult anthropomorphic rabbit. Soft cream fur, blue eyes, and a gentle demeanor make him approachable. He prefers quiet walks and subtle gestures, offering comfort to those around him.</p>
-  </div>
-  <div class="card">
-    <img src="assets/main/daikeru_cw.jpg" alt="DaikeruCW">
-    <h2>DaikeruCW</h2>
-    <p>DaikeruCW is a cyber‑shifted wolf with teal and yellow heterochromia, a neon‑accented hoodie, and a calm, protective personality. He balances emotion and technology, acting as a vigilant observer.</p>
-  </div>
-  <div class="card">
-    <img src="assets/main/daikeru_cs.jpg" alt="DaikeruCS">
-    <h2>DaikeruCS</h2>
-    <p>The cyber‑enhanced counterpart of DaikeruCW, DaikeruCS channels amplified emotions into visible energy, with electric blue fur, red glowing eyes, and a fierce yet caring spirit.</p>
-  </div>
-  <div class="card">
-    <img src="assets/main/rexus.jpg" alt="Rexus">
-    <h2>Rexus</h2>
-    <p>Rexus is a hybrid wolf‑fox wearing a black bomber hoodie with neon accents. He exudes a gentle, protective aura, with bright yellow eyes and a relaxed posture.</p>
+
+<!-- CHARACTERS SECTION -->
+<section id="heroes" class="heroes-section">
+  <h2 class="section-title"><span class="bracket">[</span> ESCUADRÓN ACTIVO <span class="bracket">]</span></h2>
+
+  <div class="heroes-grid">
+
+    <!-- REXUS -->
+    <article class="hero-card" data-color="cyan">
+      <div class="card-image-wrap">
+        <img src="assets/main/rexus.jpg" alt="Rexus" loading="lazy">
+        <div class="card-hud">
+          <span class="hud-tag">LOBO‑ZORRO</span>
+          <span class="hud-status online">EN LÍNEA</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">REXUS</h3>
+        <p class="card-role">— Guardián Protector —</p>
+        <p class="card-bio">Híbrido lobo‑zorro. 1.87 m de presencia cálida y mirada amable. No intimida: protege. Su aura calma hasta el caos más ruidoso.</p>
+        <div class="card-stats">
+          <div class="stat"><span class="stat-label">FUE</span><div class="stat-bar"><div class="stat-fill" style="width:60%"></div></div></div>
+          <div class="stat"><span class="stat-label">EMP</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
+          <div class="stat"><span class="stat-label">DEF</span><div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div></div>
+        </div>
+        <blockquote class="card-quote">"Rexus no invade, acompaña."</blockquote>
+      </div>
+    </article>
+
+    <!-- DAIKERU CW -->
+    <article class="hero-card" data-color="teal">
+      <div class="card-image-wrap">
+        <img src="assets/main/daikeru_cw.jpg" alt="DaikeruCW" loading="lazy">
+        <div class="card-hud">
+          <span class="hud-tag">LOBO</span>
+          <span class="hud-status online">EN LÍNEA</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">DAIKERU<span class="dim">CW</span></h3>
+        <p class="card-role">— Nexo / Observador Activo —</p>
+        <p class="card-bio">Lobo de pelaje gris con heterocromía teal‑amarillo. Su presencia altera realidades no porque imponga, sino porque permanece fiel.</p>
+        <div class="card-stats">
+          <div class="stat"><span class="stat-label">INT</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+          <div class="stat"><span class="stat-label">RES</span><div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div></div>
+          <div class="stat"><span class="stat-label">SIG</span><div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div></div>
+        </div>
+        <blockquote class="card-quote">"No necesito pertenecer a un mundo. Me basta con no perderme a mí mismo."</blockquote>
+      </div>
+    </article>
+
+    <!-- DAIKERU CS -->
+    <article class="hero-card" data-color="red">
+      <div class="card-image-wrap">
+        <img src="assets/main/daikeru_cs.jpg" alt="DaikeruCS" loading="lazy">
+        <div class="card-hud">
+          <span class="hud-tag">CYBER‑SHIFTED</span>
+          <span class="hud-status glitching">ANOMALÍA</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">DAIKERU<span class="dim">CS</span></h3>
+        <p class="card-role">— Catalizador de Anomalías —</p>
+        <p class="card-bio">Cuando la presión colapsa en voluntad, emerge CS. Ojos rojos, pelaje eléctrico, rastros de plasma. No destruye: resiste.</p>
+        <div class="card-stats">
+          <div class="stat"><span class="stat-label">PWR</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
+          <div class="stat"><span class="stat-label">CTR</span><div class="stat-bar"><div class="stat-fill" style="width:40%"></div></div></div>
+          <div class="stat"><span class="stat-label">VOL</span><div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div></div>
+        </div>
+        <blockquote class="card-quote">"Si el mundo quiere convertirme en ruido… haré que el ruido aprenda a sentir."</blockquote>
+      </div>
+    </article>
+
+    <!-- NYLO -->
+    <article class="hero-card" data-color="pink">
+      <div class="card-image-wrap">
+        <img src="assets/main/nylo.jpg" alt="Nylo" loading="lazy">
+        <div class="card-hud">
+          <span class="hud-tag">CONEJO</span>
+          <span class="hud-status online">EN LÍNEA</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">NYLO</h3>
+        <p class="card-role">— Observador Silencioso —</p>
+        <p class="card-bio">Conejo de pelaje crema, ojos azules y sonrisa suave. No busca llamar la atención, pero cuando alguien se queda, Nylo se asegura de que se sienta en casa.</p>
+        <div class="card-stats">
+          <div class="stat"><span class="stat-label">CHA</span><div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div></div>
+          <div class="stat"><span class="stat-label">EMP</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
+          <div class="stat"><span class="stat-label">SIG</span><div class="stat-bar"><div class="stat-fill" style="width:50%"></div></div></div>
+        </div>
+        <blockquote class="card-quote">"Nylo no impone: invita."</blockquote>
+      </div>
+    </article>
+
   </div>
 </section>
-<footer style="text-align:center; padding:1rem; font-size:0.9rem;">
-  <p>Legacy site preserved <a href="legacy-index.html">here</a>.</p>
+
+<!-- LORE SECTION -->
+<section id="lore" class="lore-section">
+  <h2 class="section-title"><span class="bracket">[</span> TRANSMISIÓN INTERCEPTADA <span class="bracket">]</span></h2>
+  <div class="lore-terminal">
+    <div class="terminal-header">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+      <span class="terminal-title">cyberpaw_division.log</span>
+    </div>
+    <div class="terminal-body">
+      <p><span class="prompt">$</span> <span class="cmd">cat /misión/briefing.md</span></p>
+      <p class="log-line">> Universo fracturado. Lo espiritual y lo tecnológico colisionan.</p>
+      <p class="log-line">> Cuatro agentes seleccionados no por profecía ni dioses.</p>
+      <p class="log-line">> Sobrevivieron. Eso fue suficiente para marcarlos.</p>
+      <p class="log-line">> Ciudades dominadas por corporaciones. Planos donde las emociones toman forma.</p>
+      <p class="log-line">> Nunca conquistadores. Siempre testigos que deciden actuar.</p>
+      <p class="log-line blink">> Transmisión finalizada. Esperando instrucciones... _</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="cyber-footer">
+  <p>DAYLOREX © 2026 · CYBERPAW DIVISION</p>
+  <p><a href="legacy-index.html">[ ARCHIVO LEGACY ]</a></p>
 </footer>
+
+<!-- PARTICLES.JS -->
 <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 <script>
-particlesJS('particles-js',
-  {
-    "particles": {
-      "number": {"value": 80, "density": {"enable": true, "value_area": 800}},
-      "color": {"value": "#ff6ea1"},
-      "shape": {"type": "circle"},
-      "opacity": {"value": 0.5},
-      "size": {"value": 3},
-      "move": {"enable": true, "speed": 2}
+particlesJS('particles-js', {
+  particles: {
+    number: { value: 100, density: { enable: true, value_area: 900 } },
+    color: { value: ["#00ffff", "#ff00ff", "#00ff88"] },
+    shape: { type: "circle" },
+    opacity: { value: 0.4, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
+    size: { value: 2.5, random: true },
+    line_linked: { enable: true, distance: 130, color: "#00ffff", opacity: 0.15, width: 1 },
+    move: { enable: true, speed: 1.8, direction: "none", random: true, out_mode: "out" }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: { enable: true, mode: "grab" },
+      onclick: { enable: true, mode: "push" }
     },
-    "interactivity": {
-      "detect_on": "canvas",
-      "events": {"onhover": {"enable": true, "mode": "repulse"}}
+    modes: {
+      grab: { distance: 180, line_linked: { opacity: 0.5 } },
+      push: { particles_nb: 4 }
     }
-  });
+  },
+  retina_detect: true
+});
 </script>
+
+<!-- Card entrance animation -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.hero-card').forEach(c => observer.observe(c));
+</script>
+
 </body>
 </html>
