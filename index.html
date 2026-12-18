@@ -8,6 +8,7 @@
   <meta name="description" content="Conoce a los agentes de Cyberpaw Division, descubre la historia de Daylorex en un universo donde lo espiritual y lo tecnológico colisionan y juega Furry Defense.">
   <link rel="canonical" href="https://daylorex.cl/">
   <title>DAYLOREX · CYBERPAW DIVISION</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="assets/main/styles.css?v=726b3799">
   <link rel="icon" href="assets/main/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +18,7 @@
 <body>
 
 <!-- Particles background -->
-<div id="particles-js"></div>
+<div id="particles-js" aria-hidden="true"></div>
 
 <!-- Scan‑line overlay -->
 <div class="scanlines"></div>
@@ -55,7 +56,8 @@
     <article class="hero-card" data-color="cyan">
       <div class="card-image-wrap">
         <picture>
-          <source type="image/webp" srcset="assets/main/RexusGTA2.webp">
+          <source type="image/webp" srcset="assets/main/RexusGTA2-480.webp 480w, assets/main/RexusGTA2-768.webp 768w, assets/main/RexusGTA2.webp 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
           <img src="assets/main/RexusGTA2.jpg" alt="Rexus" loading="lazy" width="1024" height="1536" decoding="async">
         </picture>
         <div class="card-hud">
@@ -81,7 +83,8 @@
     <article class="hero-card" data-color="blue">
       <div class="card-image-wrap">
         <picture>
-          <source type="image/webp" srcset="assets/main/GPTcw.webp">
+          <source type="image/webp" srcset="assets/main/GPTcw-480.webp 480w, assets/main/GPTcw-768.webp 768w, assets/main/GPTcw.webp 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
           <img src="assets/main/GPTcw.jpg" alt="GPT CW" loading="lazy" width="1024" height="1536" decoding="async">
         </picture>
         <div class="card-hud">
@@ -149,7 +152,8 @@
     <article class="hero-card" data-color="red">
       <div class="card-image-wrap">
         <picture>
-          <source type="image/webp" srcset="assets/main/DaikerucsGTA.webp">
+          <source type="image/webp" srcset="assets/main/DaikerucsGTA-480.webp 480w, assets/main/DaikerucsGTA-768.webp 768w, assets/main/DaikerucsGTA.webp 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
           <img src="assets/main/DaikerucsGTA.png" alt="DaikeruCS" loading="lazy" width="1024" height="1536" decoding="async">
         </picture>
         <div class="card-hud">
@@ -174,7 +178,8 @@
     <article class="hero-card" data-color="pink">
       <div class="card-image-wrap">
         <picture>
-          <source type="image/webp" srcset="assets/main/NyloGTA.webp">
+          <source type="image/webp" srcset="assets/main/NyloGTA-480.webp 480w, assets/main/NyloGTA-768.webp 768w, assets/main/NyloGTA.webp 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
           <img src="assets/main/NyloGTA.png" alt="Nylo" loading="lazy" width="1024" height="1536" decoding="async">
         </picture>
         <div class="card-hud">
@@ -229,11 +234,11 @@
 </footer>
 
 <!-- PARTICLES.JS -->
-<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.js" integrity="sha384-AWFROZ10DoeXcNjhoQe0agryexFsipZEA17Cde6/tknpOUacvUGk27vXQ2a6ljSt" crossorigin="anonymous"></script>
-<script src="/assets/main/particles-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.js" integrity="sha384-AWFROZ10DoeXcNjhoQe0agryexFsipZEA17Cde6/tknpOUacvUGk27vXQ2a6ljSt" crossorigin="anonymous"></script>
+<script defer src="/assets/main/particles-config.js?v=25c7d814"></script>
 
 <!-- Card entrance animation + Image protection -->
-<script src="/assets/main/main.js"></script>
+<script defer src="/assets/main/main.js?v=f59afcd2"></script>
 
 </body>
 </html>
