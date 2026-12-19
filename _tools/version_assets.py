@@ -28,6 +28,16 @@ pattern = r'(?<=[\s"/])(assets/main/[\w.-]+\.(?:css|js|webp|png|jpg|ico|avif))(?
 parts = re.split(r'(<!--[\s\S]*?-->)', html)
 updated = "".join(part if i % 2 else re.sub(pattern, version, part)
                   for i, part in enumerate(parts))
+# Inline the complete small stylesheet so first paint needs no CSS request.
+css = subprocess.check_output(["git", "show", ":assets/main/styles.css"], cwd=root).decode("utf-8")
+if re.search(r"</style|@import|url\s*\(", css, re.I):
+    raise SystemExit("Check inline CSS safety and asset paths before publishing.")
+start = '<style id="daylorex-critical">'
+before, marker, rest = updated.partition(start)
+_, end, after = rest.partition("</style>")
+if not marker or not end:
+    raise SystemExit("Missing homepage style block")
+updated = before + marker + "\n" + css.strip() + "\n  " + end + after
 if updated != html:
     index.write_bytes(updated.encode("utf-8"))
     print("Updated index.html")
