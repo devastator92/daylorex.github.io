@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://daylorex.cl/"><strong>Entrar a Daylorex</strong></a> ·
   <a href="https://daylorex.cl/#lore">Leer la transmisión</a> ·
-  <a href="https://daylorex.cl/furrydefense/">Jugar Furry Defense</a>
+  <a href="https://daylorex.cl/legacy/">Explorar Valiren Collection</a>
 </p>
 
 ## Escuadrón activo
@@ -27,7 +27,7 @@ En las ciudades de Daylorex mandan las corporaciones. Al otro lado de la fractur
 
 ## Detrás de la pantalla
 
-Este repositorio contiene la portada de [daylorex.cl](https://daylorex.cl/) y el juego [Furry Defense](furrydefense/). GitHub Pages publica el sitio estático y Cloudflare gestiona la entrega en producción.
+Este repositorio contiene la portada de [daylorex.cl](https://daylorex.cl/) y el [archivo Legacy](legacy/), que reúne [Valiren Origins](legacy/furrydefense/) y [Valiren Survival](legacy/valirensurvival/). GitHub Pages publica el sitio estático y Cloudflare gestiona la entrega en producción.
 
 - **Movimiento.** El fondo de partículas y los efectos de interferencia respetan la preferencia de movimiento reducido. El botón de la esquina inferior derecha permite cambiarla para el sitio y guarda la elección en el navegador.
 - **Ilustraciones.** El navegador elige entre imágenes AVIF de 480, 768 y 1024 px. Cada personaje conserva un respaldo WebP.
@@ -43,7 +43,7 @@ cd daylorex.github.io
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre [la portada](http://127.0.0.1:8000/) o [Furry Defense](http://127.0.0.1:8000/furrydefense/). En Windows puedes sustituir `python` por `py`. El servidor local permite revisar la interfaz sin reproducir las reglas de Cloudflare.
+Abre [la portada](http://127.0.0.1:8000/) o [Legacy](http://127.0.0.1:8000/legacy/). En Windows puedes sustituir `python` por `py`. El servidor local permite revisar la interfaz sin reproducir las reglas de Cloudflare.
 
 <details>
 <summary><strong>Guía de archivos y publicación</strong></summary>
@@ -55,7 +55,9 @@ Abre [la portada](http://127.0.0.1:8000/) o [Furry Defense](http://127.0.0.1:800
 | Partículas y preferencias de movimiento | [particles-config.js](assets/main/particles-config.js) |
 | Entrada de las tarjetas e interacción con imágenes | [main.js](assets/main/main.js) |
 | Ilustraciones y favicon | [assets/main/](assets/main/) |
-| Juego | [furrydefense/](furrydefense/) |
+| Selector de juegos | [legacy/index.html](legacy/index.html) |
+| Valiren Origins (Furry Defense) | [legacy/furrydefense/](legacy/furrydefense/) |
+| Valiren Survival | [legacy/valirensurvival/](legacy/valirensurvival/) |
 
 ### Actualizar los recursos de la portada
 
