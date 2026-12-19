@@ -1,8 +1,15 @@
-// Card entrance
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll('.hero-card').forEach(c => observer.observe(c));
+// Keep cards readable if scripting or IntersectionObserver is unavailable.
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  document.documentElement.classList.add('reveal');
+  document.querySelectorAll('.hero-card').forEach(card => observer.observe(card));
+}
 
 // === IMAGE PROTECTION ===
 // Disable right-click on images
