@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where([data-theme='oscuro'], [data-theme='oscuro'] *));
+
+/* Grises neutros (sin tinte) para no alterar la percepción de las muestras. Todos cumplen AA. */
+:root {
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --surface-2: #e9e9e9;
+  --line: #cfcfcf;
+  --line-strong: #767676;
+  --text: #161616;
+  --muted: #545454;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+[data-theme='oscuro'] {
+  --bg: #141414;
+  --surface: #1d1d1d;
+  --surface-2: #2a2a2a;
+  --line: #3a3a3a;
+  --line-strong: #8a8a8a;
+  --text: #ededed;
+  --muted: #ababab;
+  --danger: #ff8a80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --breakpoint-nav: 680px;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-width: 360px;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+/* Títulos que reciben el foco por código al cambiar de sección: sin marco visible. */
+h1[tabindex='-1']:focus,
+h2[tabindex='-1']:focus {
+  outline: none;
+}
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-3 text-sm font-semibold text-text transition-colors select-none hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn border-text bg-text text-bg hover:bg-text hover:opacity-90;
+}
+@utility btn-icon {
+  @apply btn w-10 px-0;
+}
+@utility btn-danger {
+  @apply btn text-danger;
+}
+@utility field {
+  @apply min-h-10 rounded-lg border border-line-strong bg-surface px-3 text-text placeholder:text-muted;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility sec-title {
+  @apply text-lg font-bold tracking-tight;
+}
+@utility mono {
+  @apply font-mono tracking-tight;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Control de tono: pista con el círculo cromático completo. */
+.hue-range {
+  appearance: none;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.bright-range {
+  appearance: none;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+.hue-range::-webkit-slider-thumb,
+.bright-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 0 0 0 2px #fff;
+}
+.hue-range::-moz-range-thumb,
+.bright-range::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #000;
+}
