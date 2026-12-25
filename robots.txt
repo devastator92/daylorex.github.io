@@ -3,6 +3,7 @@ User-agent: *
 Disallow: /legacy-sites/
 Disallow: /Survey_rexus/
 Disallow: /assets/img/
+Disallow: /Hexencolors/
 
 # Block known aggressive scrapers
 User-agent: CCBot
