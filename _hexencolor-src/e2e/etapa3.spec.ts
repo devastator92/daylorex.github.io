@@ -11,8 +11,8 @@ test('información del color de #FF2D2D, con nombre y valores copiables', async 
   const s = info(page);
   await expect(s.getByLabel('Hex del color en foco')).toHaveValue('FF2D2D');
   await expect(s.getByRole('button', { name: /^RGB.*255,\ 45,\ 45.*Copiar$/ })).toBeVisible();
-  await expect(s.getByRole('button', { name: /^HSL.*0°,\ 100\ %,\ 59\ %.*Copiar$/ })).toBeVisible();
-  await expect(s.getByRole('button', { name: /^CMYK.*0\ %,\ 82\ %,\ 82\ %,\ 0\ %.*Copiar$/ })).toBeVisible();
+  await expect(s.getByRole('button', { name: /^HSL.*0°,\ 100\s%,\ 59\s%.*Copiar$/ })).toBeVisible();
+  await expect(s.getByRole('button', { name: /^CMYK.*0\s%,\ 82\s%,\ 82\s%,\ 0\s%.*Copiar$/ })).toBeVisible();
   await expect(s.getByRole('button', { name: /^Web\ seguro.*\#FF3333.*Copiar$/ })).toBeVisible();
   await expect(s.getByText(/nombre (exacto|aproximado)/)).toBeVisible({ timeout: 15000 });
   await s.getByRole('button', { name: /^RGB.*255,\ 45,\ 45.*Copiar$/ }).click();

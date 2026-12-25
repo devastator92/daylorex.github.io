@@ -55,6 +55,11 @@ body {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
+/* Títulos que reciben el foco por código al cambiar de sección: sin marco visible. */
+h1[tabindex='-1']:focus,
+h2[tabindex='-1']:focus {
+  outline: none;
+}
 .sr-only-focusable:not(:focus) {
   position: absolute;
   width: 1px;

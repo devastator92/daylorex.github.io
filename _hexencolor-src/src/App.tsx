@@ -5,7 +5,10 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { PaletteStrip } from './components/PaletteControls';
 import { ToastHost } from './components/Toast';
-import { href, routeLabel, useRoute, type Route } from './lib/router';
+import { href, routeLabel, scrollToAnchor, takeAnchor, useRoute, type Route } from './lib/router';
+import { CompararPage } from './pages/CompararPage';
+import { MezcladorPage } from './pages/MezcladorPage';
+import { RampasPage } from './pages/RampasPage';
 import { GenerarPage } from './pages/GenerarPage';
 import { GuardadasPage } from './pages/GuardadasPage';
 import { PaletaPage } from './pages/PaletaPage';
@@ -23,6 +26,12 @@ function Page({ route }: { route: Route }) {
       return <GuardadasPage />;
     case 'generar':
       return <GenerarPage />;
+    case 'mezclador':
+      return <MezcladorPage />;
+    case 'rampas':
+      return <RampasPage />;
+    case 'comparar':
+      return <CompararPage />;
     case 'privacidad':
       return <PrivacidadPage />;
     case 'creditos':
@@ -57,6 +66,8 @@ export function App() {
       first.current = false;
       return;
     }
+    const anchor = takeAnchor();
+    if (anchor) return scrollToAnchor(anchor);
     // Al cambiar de sección: arriba y foco en el título, para teclado y lectores de pantalla.
     window.scrollTo(0, 0);
     requestAnimationFrame(() => main.current?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }));

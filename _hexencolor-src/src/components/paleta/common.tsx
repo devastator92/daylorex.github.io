@@ -29,14 +29,14 @@ export function CopyCell({ label, value, note }: { label: string; value: string;
     <button
       type="button"
       className="flex flex-col items-start gap-0.5 rounded-xl border border-line bg-bg px-3 py-2 text-left hover:border-line-strong"
-      onClick={() => copy(value, `${label} ${value}`)}
+      onClick={() => copy(value.replace(/\u00a0/g, ' '), `${label} ${value}`)}
     >
       <span className="text-xs font-semibold text-muted">
         {label}
         {note ? ` · ${note}` : ''}
         <span className="sr-only">:</span>
       </span>
-      <span className="mono text-sm font-semibold break-all">
+      <span className="mono text-sm font-semibold break-words">
         {value}
         <span className="sr-only">. Copiar</span>
       </span>

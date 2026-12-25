@@ -51,9 +51,30 @@ const subscribe = (fn: () => void) => {
 };
 export const useRoute = () => parseHash(useSyncExternalStore(subscribe, () => location.hash));
 
+let pendingAnchor: string | null = null;
+/** Ancla pendiente tras un cambio de sección (la consume el layout en vez de subir al inicio). */
+export function takeAnchor() {
+  const a = pendingAnchor;
+  pendingAnchor = null;
+  return a;
+}
+export function scrollToAnchor(anchor: string) {
+  requestAnimationFrame(() => {
+    const el = document.getElementById(anchor);
+    el?.scrollIntoView({ block: 'start' });
+    el?.querySelector<HTMLElement>('h2')?.setAttribute('tabindex', '-1');
+    el?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+  });
+}
+
 /** Navega dentro del sitio; si se indica, desplaza hasta un elemento con ese id. */
 export function go(id: SectionId | keyof typeof EXTRA, anchor?: string) {
   const target = href(id);
-  if (location.hash !== target && !(target === '#/' && location.hash === '')) location.hash = target;
-  if (anchor) requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' })));
+  const same = location.hash === target || (target === '#/' && location.hash === '');
+  if (same) {
+    if (anchor) scrollToAnchor(anchor);
+    return;
+  }
+  pendingAnchor = anchor ?? null;
+  location.hash = target;
 }

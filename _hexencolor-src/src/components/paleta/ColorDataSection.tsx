@@ -54,7 +54,7 @@ export function ColorDataSection() {
               <tr key={k} className="border-b border-line last:border-0">
                 <th scope="row" className="py-1.5 pr-4 text-left font-semibold whitespace-nowrap">{k}</th>
                 <td className="py-1.5">
-                  <button type="button" className="mono rounded px-1 text-left hover:bg-surface-2" onClick={() => copy(val, `${k} ${val}`)}>{val}</button>
+                  <button type="button" className="mono rounded px-1 text-left hover:bg-surface-2" onClick={() => copy(val.replace(/\u00a0/g, ' '), `${k} ${val}`)}>{val}</button>
                 </td>
               </tr>
             ))}

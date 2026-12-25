@@ -1,7 +1,8 @@
 import { colorData, round, type ColorData } from './color/convert';
 
 const n = (v: number, d = 0) => String(round(v, d));
-const pct = (v: number) => `${Math.round(v * 100)} %`;
+// Espacio no separable: «59 %» no se parte en dos líneas.
+const pct = (v: number) => `${Math.round(v * 100)}\u00a0%`;
 
 export const fmtTemp = (t: number | null) => (t === null ? 'Sin dato' : `${t.toLocaleString('es-CL')} K`);
 
