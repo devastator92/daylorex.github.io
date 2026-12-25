@@ -2,7 +2,7 @@
 
 <p align="center">
   <samp>// CYBERPAW DIVISION · FURRY OPERATIVES //</samp><br><br>
-  <strong>Cuatro agentes. Una misión. Sin límites.</strong>
+  <strong>Un escuadrón. Una misión. Sin límites.</strong>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 
 ## Escuadrón activo
 
-| Rexus | GPT CW | Daikeru CS | Nylo |
-|:---:|:---:|:---:|:---:|
-| ![Rexus, lobo zorro de pelaje azul](assets/main/RexusGTA2-768.webp) | ![GPT CW, búho con gafas](assets/main/GPTcw-768.webp) | ![Daikeru CS, de ojos rojos y pelaje eléctrico](assets/main/DaikerucsGTA-768.webp) | ![Nylo, conejo de pelaje crema](assets/main/NyloGTA-768.webp) |
-| Guardián protector | Arquitecto y guardián del conocimiento | Catalizador de anomalías | Observador silencioso |
+| Rexus | GPT CW | Claw | Daikeru CW | Daikeru CS | Nylo |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| ![Rexus, lobo zorro de pelaje azul](assets/main/RexusGTA2-768.webp) | ![GPT CW, búho con gafas](assets/main/GPTcw-768.webp) | Sin imagen | Sin imagen | ![Daikeru CS, de ojos rojos y pelaje eléctrico](assets/main/DaikerucsGTA-768.webp) | ![Nylo, conejo de pelaje crema](assets/main/NyloGTA-768.webp) |
+| Guardián protector | Arquitecto y guardián del conocimiento | Archivista del canon | Forma original y protector | Catalizador de anomalías | Observador silencioso |
 
-En las ciudades de Daylorex mandan las corporaciones. Al otro lado de la fractura, las emociones toman forma. Los cuatro agentes de **Cyberpaw Division** sobrevivieron al encuentro de esos dos mundos. Ahora les toca decidir cuándo intervenir.
+En las ciudades de Daylorex mandan las corporaciones. Al otro lado de la fractura, las emociones toman forma. Los agentes de **Cyberpaw Division** sobrevivieron al encuentro de esos dos mundos. Ahora les toca decidir cuándo intervenir.
 
 > «Si el mundo quiere convertirme en ruido… haré que el ruido aprenda a sentir.»  
 > — Daikeru CS
@@ -74,7 +74,7 @@ git diff --cached --stat
 
 [El script de versionado](_tools/version_assets.py) lee los archivos preparados en Git, actualiza los parámetros `?v=` e integra el CSS en la portada. Si vuelves a modificar un recurso, repite los pasos antes de confirmar los cambios.
 
-Comprueba que las cuatro fichas carguen en móvil y escritorio, que el botón pause y reactive los efectos y que los enlaces al juego funcionen.
+Comprueba que las seis fichas carguen en móvil y escritorio, que el botón pause y reactive los efectos y que los enlaces al juego funcionen.
 
 > [!IMPORTANT]
 > Si actualizas `particles.js`, revisa el atributo `integrity` de la portada y el hash permitido por la política CSP del Worker. El script de versionado solo actualiza las URL y el CSS.
