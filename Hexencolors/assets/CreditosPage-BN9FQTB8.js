@@ -1,4 +1,4 @@
-import{t}from"./index-CCtLtUkN.js";var e=t(),n=[{name:`color-name-list`,use:`nombres de colores`,license:`MIT`,text:`MIT License
+import{t}from"./index-DrUFnkNh.js";var e=t(),n=[{name:`color-name-list`,use:`nombres de colores`,license:`MIT`,text:`MIT License
 
 Copyright (c) 2017 David Aerne
 

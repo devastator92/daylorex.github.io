@@ -291,6 +291,17 @@ export class AppStore {
     return p;
   }
 
+  // ---------- Degradados y mallas: el trabajo en curso se guarda solo ----------
+
+  async loadDoc<T extends { id: string }>(name: 'degradados' | 'mallas'): Promise<T | undefined> {
+    if (!this.storage) return undefined;
+    const all = await this.safe(() => this.storage.getAll<T>(name), []);
+    return all.find((d) => d.id === 'actual');
+  }
+  saveDoc<T extends { id: string }>(name: 'degradados' | 'mallas', value: T) {
+    if (this.storage) void this.write(() => this.storage.put(name, value));
+  }
+
   // ---------- Historial ----------
 
   private async addVersion(v: Version) {
