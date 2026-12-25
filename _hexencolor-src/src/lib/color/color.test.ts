@@ -253,9 +253,55 @@ describe('nombres', () => {
   ]);
   it('exacto', () => expect(nearestName('#ff0000', idx)).toMatchObject({ name: 'Red', exact: true }));
   it('aproximado', () => expect(nearestName('#F01010', idx)).toMatchObject({ name: 'Red', exact: false }));
+  it('la búsqueda acotada da lo mismo que la fuerza bruta', async () => {
+    const { colornames } = await import('color-name-list');
+    const index = indexNames(colornames);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 150; k++) {
+      const hex = rgbToHex({ r: rnd() * 255, g: rnd() * 255, b: rnd() * 255 });
+      const lab = rgbToLab(hexToRgb(hex));
+      let best = Infinity;
+      for (const c of index.byL) best = Math.min(best, deltaE2000(lab, c.lab));
+      expect(nearestName(hex, index)!.distance).toBeCloseTo(best, 9);
+    }
+    expect(nearestName('#FF0000', index)).toMatchObject({ exact: true });
+  });
   it('familia en español', () => {
     expect(DAIKERU.map(familyEs)).toEqual(['Azul', 'Azul', 'Negro', 'Rojo', 'Cian']);
     expect(familyEs('#FFFFFF')).toBe('Blanco');
     expect(familyEs('#8B4513')).toBe('Marrón');
+  });
+});
+
+import { assignRoles, initials, opposingPairs, readablePairs, rule603010, warmth } from './analysis';
+
+describe('análisis de paleta', () => {
+  it('cálido, frío y neutro', () => {
+    expect(['#FF2D2D', '#1E4FFF', '#111111', '#00F2FE'].map(warmth)).toEqual(['cálido', 'frío', 'neutro', 'frío']);
+  });
+  it('tonos opuestos y parejas legibles', () => {
+    expect(opposingPairs(DAIKERU)).toContainEqual(['#FF2D2D', '#00F2FE']);
+    const pairs = readablePairs(DAIKERU);
+    expect(pairs[0].ratio).toBeGreaterThanOrEqual(pairs.at(-1)!.ratio);
+    expect(pairs.every((p) => p.ratio >= 4.5)).toBe(true);
+  });
+  it('60-30-10: tres colores distintos con 5 en la paleta, y otra combinación al pedirla', () => {
+    const r = rule603010(DAIKERU);
+    expect(r.map((x) => x.share)).toEqual([60, 30, 10]);
+    expect(new Set(r.map((x) => x.hex)).size).toBe(3);
+    const combos = new Set(Array.from({ length: 6 }, (_, s) => rule603010(DAIKERU, s).map((x) => x.hex).join()));
+    expect(combos.size).toBeGreaterThan(1);
+    expect(rule603010(['#FF0000'])).toHaveLength(3);
+  });
+  it('papeles legibles en la vista de uso', () => {
+    const r = assignRoles(DAIKERU);
+    expect(contrastRatio(r.text, r.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(r.onAccent, r.accent)).toBeGreaterThanOrEqual(3);
+  });
+  it('iniciales', () => {
+    expect(initials('Daikeru CS')).toBe('DC');
+    expect(initials('aurora')).toBe('AU');
+    expect(initials('')).toBe('HC');
   });
 });

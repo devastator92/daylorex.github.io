@@ -94,7 +94,7 @@ test('una paleta de 20 colores sigue ahí al recargar', async ({ page }) => {
   await page.getByLabel('Nombre de la paleta').press('Enter');
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Veinte');
-  await expect(page.getByLabel(/^Hex del color/)).toHaveCount(20);
+  await expect(page.getByLabel(/^Hex del color \d+$/)).toHaveCount(20);
   for (const [i, h] of hexes.entries()) await expect(page.getByLabel(`Hex del color ${i + 1}`, { exact: true })).toHaveValue(h);
 });
 

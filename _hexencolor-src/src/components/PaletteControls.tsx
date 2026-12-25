@@ -1,4 +1,7 @@
-import { useId, useState } from 'react';
+import { useCallback, useId, useRef, useState } from 'react';
+import { hexToRgb, rgbToHsv } from '../lib/color/convert';
+import { useDismiss } from '../lib/useDismiss';
+import { ColorRose, hsvHex, type HSV } from './ColorRose';
 import { contrastRatio } from '../lib/color/contrast';
 import { addColors, isBlank, moveColor, parseHexList, randomHex, removeColor, sortColors, updateColor, type ColorEntry } from '../lib/palette/model';
 import { deleteFlow, duplicateFlow, newPaletteFlow, renameFlow, savePaletteFlow } from '../state/actions';
@@ -107,7 +110,14 @@ export function AddColors() {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [random, setRandom] = useState<string | null>(null);
+  const [roseOpen, setRoseOpen] = useState(false);
+  const [rose, setRose] = useState<HSV>({ h: 0, s: 1, v: 1 });
+  const wrap = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const skipOpen = useRef(false); // al volver el foco tras "Cerrar rueda", no reabrir
   const id = useId();
+  const closeRose = useCallback(() => setRoseOpen(false), []);
+  useDismiss(roseOpen, wrap, closeRose);
   if (!p) return null;
 
   const add = () => {
@@ -116,7 +126,7 @@ export function AddColors() {
       setError('No encontré colores hex. Escribe, por ejemplo, #1E4FFF o varios separados por espacios.');
       return;
     }
-    const before = p.colors.length;
+    const before = store.active()!.colors.length;
     store.edit((s) => ({ ...s, colors: addColors(s.colors, hexes) }));
     const added = store.active()!.colors[before + hexes.length - 1];
     if (added) store.select(added.id);
@@ -124,25 +134,46 @@ export function AddColors() {
     setError('');
   };
 
+  // Al escribir un hex, el puntero de la rosa se mueve a ese color (se conserva el tono en grises).
+  const onType = (v: string) => {
+    setText(v);
+    setError('');
+    const last = parseHexList(v).at(-1);
+    if (last) {
+      const next = rgbToHsv(hexToRgb(last));
+      setRose((cur) => ({ ...next, h: next.s === 0 || next.v === 0 ? cur.h : next.h }));
+    }
+  };
+
   return (
-    <div className="flex flex-col gap-2">
+    <div ref={wrap} className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm font-semibold">Agregar colores</label>
       <div className="flex flex-wrap items-center gap-2">
-        <input
-          id={id}
-          className="field mono min-w-0 flex-1 basis-64"
-          placeholder="#1E4FFF, #FF2D2D…"
-          value={text}
-          autoComplete="off"
-          spellCheck={false}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-e` : `${id}-h`}
-          onChange={(e) => {
-            setText(e.target.value);
-            setError('');
-          }}
-          onKeyDown={(e) => e.key === 'Enter' && add()}
-        />
+        <div className="min-w-0 flex-1 basis-64">
+          <input
+            ref={input}
+            id={id}
+            className="field mono w-full"
+            placeholder="#1E4FFF, #FF2D2D…"
+            value={text}
+            autoComplete="off"
+            spellCheck={false}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${id}-e` : `${id}-h`}
+            role="combobox"
+            aria-haspopup="dialog"
+            aria-autocomplete="none"
+            aria-expanded={roseOpen}
+            aria-controls={`${id}-rosa`}
+            onFocus={() => {
+              if (skipOpen.current) skipOpen.current = false;
+              else setRoseOpen(true);
+            }}
+            onPointerDown={() => setRoseOpen(true)}
+            onChange={(e) => onType(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && add()}
+          />
+        </div>
         <button type="button" className="btn-primary" onClick={add}>Agregar</button>
         <button
           type="button"
@@ -158,15 +189,31 @@ export function AddColors() {
         </button>
         {random && (
           <button type="button" className="btn gap-2 px-2" onClick={() => copy(random)} aria-label={`Copiar ${random}`}>
-            <span className="size-6 rounded border border-line" style={{ background: random }} />
+            <span data-muestra className="size-6 rounded border border-line" style={{ background: random }} />
             <span className="mono">{random}</span>
           </button>
         )}
       </div>
+      {roseOpen && (
+        <ColorRose
+          id={`${id}-rosa`}
+          value={rose}
+          onChange={(c) => {
+            setRose(c);
+            setText(hsvHex(c));
+            setError('');
+          }}
+          onClose={() => {
+            setRoseOpen(false);
+            skipOpen.current = true;
+            input.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
       {error ? (
         <p id={`${id}-e`} className="text-sm text-danger">{error}</p>
       ) : (
-        <p id={`${id}-h`} className="text-sm text-muted">Pega uno o varios hex, con o sin #.</p>
+        <p id={`${id}-h`} className="text-sm text-muted">Pega uno o varios hex, con o sin #, o elige en la rueda.</p>
       )}
     </div>
   );

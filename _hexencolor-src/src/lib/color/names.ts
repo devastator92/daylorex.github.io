@@ -5,21 +5,43 @@ export type NamedColor = { name: string; hex: string };
 export type IndexedName = NamedColor & { lab: Lab };
 export type NameMatch = { name: string; hex: string; exact: boolean; distance: number };
 
-/** Precalcula Lab de toda la lista (se hace una vez al cargarla). */
-export function indexNames(list: NamedColor[]): IndexedName[] {
-  return list.map((c) => ({ name: c.name, hex: c.hex.toUpperCase(), lab: rgbToLab(hexToRgb(c.hex)) }));
+export type NameIndex = { byL: IndexedName[]; exact: Map<string, IndexedName> };
+
+/** Precalcula Lab de toda la lista (una vez al cargarla) y la ordena por luminosidad. */
+export function indexNames(list: NamedColor[]): NameIndex {
+  const byL = list.map((c) => ({ name: c.name, hex: c.hex.toUpperCase(), lab: rgbToLab(hexToRgb(c.hex)) }));
+  byL.sort((a, b) => a.lab.l - b.lab.l);
+  const exact = new Map<string, IndexedName>();
+  for (const c of byL) if (!exact.has(c.hex)) exact.set(c.hex, c);
+  return { byL, exact };
 }
 
-/** Nombre más cercano por CIEDE2000. */
-export function nearestName(hex: string, index: IndexedName[]): NameMatch | null {
+// CIEDE2000 >= |ΔL| / SL y SL <= 1.75 (máximo en L = 0 o 100): sirve de cota para cortar la búsqueda.
+const SL_MAX = 1.75;
+
+/** Nombre más cercano por CIEDE2000. Recorre desde la luminosidad del color hacia afuera. */
+export function nearestName(hex: string, index: NameIndex): NameMatch | null {
   const h = normalizeHex(hex);
-  if (!h || !index.length) return null;
+  const { byL, exact } = index;
+  if (!h || !byL.length) return null;
+  const hit = exact.get(h);
+  if (hit) return { name: hit.name, hex: hit.hex, exact: true, distance: 0 };
   const lab = rgbToLab(hexToRgb(h));
-  let best = index[0], bestD = Infinity;
-  for (const c of index) {
-    if (c.hex === h) return { name: c.name, hex: c.hex, exact: true, distance: 0 };
-    // Descarte barato antes de CIEDE2000: diferencia grande en L ya supera al mejor.
-    if (Math.abs(c.lab.l - lab.l) > bestD * 2.5 + 2) continue;
+  let lo = 0, hi = byL.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (byL[mid].lab.l < lab.l) lo = mid + 1;
+    else hi = mid;
+  }
+  let best = byL[Math.min(lo, byL.length - 1)], bestD = Infinity;
+  let i = lo - 1, j = lo;
+  while (i >= 0 || j < byL.length) {
+    const dI = i >= 0 ? lab.l - byL[i].lab.l : Infinity;
+    const dJ = j < byL.length ? byL[j].lab.l - lab.l : Infinity;
+    const useJ = dJ <= dI;
+    const dl = useJ ? dJ : dI;
+    if (dl / SL_MAX > bestD) break;
+    const c = useJ ? byL[j++] : byL[i--];
     const d = deltaE2000(lab, c.lab);
     if (d < bestD) {
       bestD = d;

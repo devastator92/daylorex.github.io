@@ -92,6 +92,22 @@ describe('nueva, guardar y deshacer', () => {
   });
 });
 
+describe('fusión de pasos', () => {
+  it('cambios seguidos al mismo color son un solo paso de deshacer', async () => {
+    const s = await reload();
+    let t = 0;
+    s.now = () => t;
+    const c = s.active()!.colors[0];
+    for (const hex of ['#000001', '#000002', '#000003']) {
+      t += 100;
+      s.edit((p) => ({ ...p, colors: p.colors.map((x) => (x.id === c.id ? { ...x, hex } : x)) }), undefined, `color:${c.id}`);
+    }
+    s.undo();
+    expect(s.active()!.colors[0].hex).toBe('#1E4FFF');
+    expect(s.get().canUndo).toBe(false);
+  });
+});
+
 describe('historial', () => {
   it('ediciones seguidas son una sola versión; tras 10 minutos, otra', async () => {
     const s = await reload();

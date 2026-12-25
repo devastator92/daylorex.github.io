@@ -47,6 +47,7 @@ export class AppStore {
   private listeners = new Set<() => void>();
   private stacks = new Map<string, Stacks>();
   private storage!: Storage;
+  private lastMerge: { key: string; paletteId: string; at: number } | null = null;
   now: () => number = () => Date.now();
 
   subscribe = (fn: () => void) => {
@@ -140,17 +141,27 @@ export class AppStore {
 
   // ---------- Edición ----------
 
-  /** Aplica un cambio a una paleta (la activa por defecto), con deshacer, historial y guardado automático. */
-  edit(fn: (s: Snapshot) => Snapshot, paletteId = this.state.activeId) {
+  /**
+   * Aplica un cambio a una paleta (la activa por defecto), con deshacer, historial y guardado automático.
+   * Con `merge`, los cambios seguidos con la misma clave (menos de 1 s entre sí) son un solo paso de deshacer:
+   * así arrastrar un selector no llena la pila.
+   */
+  edit(fn: (s: Snapshot) => Snapshot, paletteId = this.state.activeId, merge?: string) {
     const p = this.find(paletteId);
     if (!p) return;
     const prev = snapshot(p);
     const next = fn(prev);
     if (same(prev, next)) return;
     const st = this.stacksOf(p.id);
-    st.past.push(prev);
-    if (st.past.length > MAX_UNDO) st.past.shift();
+    const now = this.now();
+    const m = this.lastMerge;
+    const merging = !!merge && m?.key === merge && m.paletteId === p.id && now - m.at < 1000 && st.past.length > 0;
+    if (!merging) {
+      st.past.push(prev);
+      if (st.past.length > MAX_UNDO) st.past.shift();
+    }
     st.future = [];
+    this.lastMerge = merge ? { key: merge, paletteId: p.id, at: now } : null;
     this.apply(p, next);
   }
 
