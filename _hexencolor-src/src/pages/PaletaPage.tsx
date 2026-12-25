@@ -6,7 +6,7 @@ import { InUse } from '../components/paleta/InUse';
 import { Matices } from '../components/paleta/Matices';
 import { Perception } from '../components/paleta/Perception';
 import { Theory } from '../components/paleta/Theory';
-import { Section } from '../components/paleta/common';
+import { Downloads } from '../components/paleta/Downloads';
 import { isBlank } from '../lib/palette/model';
 import { useActive, useApp } from '../state/store';
 
@@ -35,9 +35,7 @@ export function PaletaPage() {
         <>
           <Theory />
           <InUse />
-          <Section id="descargar" title="Descargar y exportar">
-            <p className="text-sm text-muted">Las descargas por paleta llegan en la etapa 8. Mientras tanto, puedes respaldar todas tus paletas desde Guardadas.</p>
-          </Section>
+          <Downloads palette={p!} />
         </>
       )}
     </div>

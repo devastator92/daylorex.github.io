@@ -14,12 +14,3 @@ export function PrivacidadPage() {
     </article>
   );
 }
-
-export function PendientePage({ title }: { title: string }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <h1 tabIndex={-1} className="text-2xl font-extrabold tracking-tight">{title}</h1>
-      <p className="text-muted">Esta sección está en construcción.</p>
-    </div>
-  );
-}

@@ -4,7 +4,7 @@ import { PNG_SIZES, type Paint, type PngSize } from '../lib/render/gradient';
 import { toast } from './Toast';
 
 /** Espera las fuentes propias para que el texto del PNG sea igual al de la vista previa. */
-const fontsReady = () => (document.fonts ? Promise.all([document.fonts.load('700 20px "Manrope Variable"'), document.fonts.load('600 20px "JetBrains Mono Variable"')]).then(() => undefined) : Promise.resolve());
+export const fontsReady = () => (document.fonts ? Promise.all([document.fonts.load('700 20px "Manrope Variable"'), document.fonts.load('600 20px "JetBrains Mono Variable"')]).then(() => undefined) : Promise.resolve());
 
 export async function downloadPng(paint: Paint, size: PngSize, fileName: string) {
   await fontsReady();

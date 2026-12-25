@@ -1,3 +1,4 @@
+import type { Palette } from '../../lib/palette/model';
 import { useState } from 'react';
 import { lightnessBand, opposingPairs, readablePairs, rule603010, saturationBand, warmth } from '../../lib/color/analysis';
 import { formatRatio } from '../../lib/color/contrast';
@@ -24,8 +25,9 @@ const SIMS: { id: Deficiency | 'normal'; label: string; note: string }[] = [
 ];
 
 /** 6. Análisis de la paleta según la teoría del color. */
-export function Theory() {
-  const { palette } = useFocusColor();
+export function Theory({ palette: shared }: { palette?: Palette } = {}) {
+  const focus = useFocusColor();
+  const palette = shared ?? focus.palette;
   const [shift, setShift] = useState(0);
   if (!palette || !palette.colors.length) return null;
   const hexes = [...new Set(palette.colors.map((c) => c.hex))];

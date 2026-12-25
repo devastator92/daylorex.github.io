@@ -1,10 +1,12 @@
+import type { Palette } from '../../lib/palette/model';
 import { useState } from 'react';
 import { assignRoles, initials } from '../../lib/color/analysis';
 import { Section, useFocusColor } from './common';
 
 /** 7. Paleta en uso: página web, logo con las iniciales y pantalla de juego. */
-export function InUse() {
-  const { palette } = useFocusColor();
+export function InUse({ palette: shared }: { palette?: Palette } = {}) {
+  const focus = useFocusColor();
+  const palette = shared ?? focus.palette;
   const [shift, setShift] = useState(0);
   if (!palette || !palette.colors.length) return null;
   const hexes = [...new Set(palette.colors.map((c) => c.hex))];

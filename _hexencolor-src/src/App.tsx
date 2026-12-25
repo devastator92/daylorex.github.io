@@ -7,6 +7,7 @@ import { PaletteStrip } from './components/PaletteControls';
 import { ToastHost } from './components/Toast';
 import { href, routeLabel, scrollToAnchor, takeAnchor, useRoute, type Route } from './lib/router';
 import { CompararPage } from './pages/CompararPage';
+import { CompartidaPage } from './pages/CompartidaPage';
 import { ContrastesPage } from './pages/ContrastesPage';
 import { DegradadosPage } from './pages/DegradadosPage';
 import { DesdeImagenPage } from './pages/DesdeImagenPage';
@@ -18,7 +19,7 @@ import { RampasPage } from './pages/RampasPage';
 import { GenerarPage } from './pages/GenerarPage';
 import { GuardadasPage } from './pages/GuardadasPage';
 import { PaletaPage } from './pages/PaletaPage';
-import { PendientePage, PrivacidadPage } from './pages/InfoPages';
+import { PrivacidadPage } from './pages/InfoPages';
 import { store, useApp } from './state/store';
 
 // Los textos de licencia solo se cargan si alguien abre Créditos.
@@ -54,6 +55,8 @@ function Page({ route }: { route: Route }) {
       return <PrivacidadPage />;
     case 'creditos':
       return <CreditosPage />;
+    case 'compartida':
+      return <CompartidaPage data={route.data} />;
     case 'no-encontrada':
       return (
         <div className="flex flex-col gap-4">
@@ -63,8 +66,6 @@ function Page({ route }: { route: Route }) {
           </p>
         </div>
       );
-    default:
-      return <PendientePage title={routeLabel(route)} />;
   }
 }
 
