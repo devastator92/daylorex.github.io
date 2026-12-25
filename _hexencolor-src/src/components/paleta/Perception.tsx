@@ -1,3 +1,4 @@
+import { WcagHelp } from '../WcagHelp';
 import { ASSOCIATIONS } from '../../lib/color/analysis';
 import { formatRatio, wcag } from '../../lib/color/contrast';
 import { familyEs } from '../../lib/color/names';
@@ -30,7 +31,7 @@ export function Perception() {
     <Section id="percepcion" title="Cómo se lee y se percibe">
       <div className="flex flex-col gap-2">
         <h3 className="font-semibold">Contraste con cada color</h3>
-        <p className="text-sm text-muted">Texto en {hex} sobre cada fondo, con su relación WCAG 2. AA pide 4.5:1 en texto normal y 3:1 en texto grande; AAA, 7:1 y 4.5:1.</p>
+        <p className="text-sm text-muted">Texto en {hex} sobre cada fondo, con su relación WCAG 2<WcagHelp />. AA pide 4.5:1 en texto normal y 3:1 en texto grande; AAA, 7:1 y 4.5:1.</p>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((bg) => {
             const r = wcag(hex, bg);

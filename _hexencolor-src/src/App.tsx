@@ -7,6 +7,7 @@ import { PaletteStrip } from './components/PaletteControls';
 import { ToastHost } from './components/Toast';
 import { href, routeLabel, scrollToAnchor, takeAnchor, useRoute, type Route } from './lib/router';
 import { CompararPage } from './pages/CompararPage';
+import { ContrastesPage } from './pages/ContrastesPage';
 import { DegradadosPage } from './pages/DegradadosPage';
 import { DesdeImagenPage } from './pages/DesdeImagenPage';
 import { FondosPage } from './pages/FondosPage';
@@ -41,6 +42,8 @@ function Page({ route }: { route: Route }) {
       return <MallasPage />;
     case 'fondos':
       return <FondosPage />;
+    case 'contrastes':
+      return <ContrastesPage />;
     case 'mezclador':
       return <MezcladorPage />;
     case 'rampas':
