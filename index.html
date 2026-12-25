@@ -232,6 +232,11 @@ a:focus-visible{outline:3px solid #fff;outline-offset:4px;}
   section[id]{scroll-margin-top:5rem;}
 }
 
+@media(max-width:350px){
+  .nav-links{gap:.6rem;}
+  .nav-links a{letter-spacing:.04em;}
+}
+
 #motion{position:fixed;right:1rem;bottom:1rem;z-index:95;padding:.55rem .8rem;
   border:1px solid var(--border);border-radius:6px;color:var(--cyan);
   background:#080814ed;font:600 .9rem Rajdhani,sans-serif;cursor:pointer;}
@@ -271,6 +276,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
     <li><a href="#heroes">HÉROES</a></li>
     <li><a href="#lore">LORE</a></li>
     <li><a href="/legacy/">LEGACY</a></li>
+    <li><a href="/Hexencolors/">HEXENCOLOR</a></li>
   </ul>
 </nav>
 <button type="button" id="motion" hidden aria-label="Animaciones"></button>
