@@ -6,7 +6,7 @@ Aun así, se agradece la notificación responsable de vulnerabilidades.
 
 ## Reporte de vulnerabilidades
 Por favor reportar cualquier hallazgo a:
-ariel.conejeros.munoz@hotmail.com
+daikeru@daylorex.cl
 
 Si es posible, cifrar el mensaje utilizando la clave PGP disponible en:
 https://daylorex.cl/pgp-key.txt
