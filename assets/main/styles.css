@@ -127,6 +127,8 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
 .hero-card[data-color="red"] .card-image-wrap img,
 .hero-card[data-color="pink"] .card-image-wrap img,
 .hero-card[data-color="blue"] .card-image-wrap img{object-position:center top;}
+.hero-card[data-color="green"] .card-image-wrap img,
+.hero-card[data-color="teal"] .card-image-wrap img,
 .hero-card[data-color="cyan"] .card-image-wrap img{object-position:center top;}
 .hero-card:hover .card-image-wrap img{transform:scale(1.08);filter:brightness(0.9) saturate(1.3);}
 /* Transparent shield overlay on images */

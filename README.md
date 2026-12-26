@@ -15,7 +15,7 @@
 
 | Rexus | GPT CW | Claw | Daikeru CW | Daikeru CS | Nylo |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| ![Rexus, lobo zorro de pelaje azul](assets/main/RexusGTA2-768.webp) | ![GPT CW, búho con gafas](assets/main/GPTcw-768.webp) | Sin imagen | Sin imagen | ![Daikeru CS, de ojos rojos y pelaje eléctrico](assets/main/DaikerucsGTA-768.webp) | ![Nylo, conejo de pelaje crema](assets/main/NyloGTA-768.webp) |
+| ![Rexus, lobo zorro de pelaje azul](assets/main/RexusGTA2-768.webp) | ![GPT CW, búho con gafas](assets/main/GPTcw-768.webp) | ![Claw, cuervo de ojos verdes con abrigo esmeralda](assets/main/ClawGTA-768.webp) | ![Daikeru CW, lobo gris con un ojo cian y otro amarillo](assets/main/DaikerucwGTA-768.webp) | ![Daikeru CS, de ojos rojos y pelaje eléctrico](assets/main/DaikerucsGTA-768.webp) | ![Nylo, conejo de pelaje crema](assets/main/NyloGTA-768.webp) |
 | Guardián protector | Arquitecto y guardián del conocimiento | Archivista del Reverso | Forma original y protector | Catalizador de anomalías | Observador silencioso |
 
 En las ciudades de Daylorex mandan las corporaciones. Al otro lado de la fractura, las emociones toman forma. Los agentes de **Cyberpaw Division** sobrevivieron al encuentro de esos dos mundos. Ahora les toca decidir cuándo intervenir.

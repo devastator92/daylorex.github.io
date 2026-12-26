@@ -139,6 +139,8 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
 .hero-card[data-color="red"] .card-image-wrap img,
 .hero-card[data-color="pink"] .card-image-wrap img,
 .hero-card[data-color="blue"] .card-image-wrap img{object-position:center top;}
+.hero-card[data-color="green"] .card-image-wrap img,
+.hero-card[data-color="teal"] .card-image-wrap img,
 .hero-card[data-color="cyan"] .card-image-wrap img{object-position:center top;}
 .hero-card:hover .card-image-wrap img{transform:scale(1.08);filter:brightness(0.9) saturate(1.3);}
 /* Transparent shield overlay on images */
@@ -377,8 +379,12 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
 
     <!-- CLAW -->
     <article class="hero-card" data-color="green">
-      <div class="card-image-wrap card-no-image">
-        <span class="no-image-label">// SIN IMAGEN //</span>
+      <div class="card-image-wrap">
+        <picture>
+          <source type="image/avif" srcset="assets/main/ClawGTA-480.avif?v=ed4307373d9c 480w, assets/main/ClawGTA-768.avif?v=5712e59ae120 768w, assets/main/ClawGTA-1024.avif?v=b5888877d519 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+          <img src="assets/main/ClawGTA-768.webp?v=137618746ca7" alt="Claw" loading="lazy" width="768" height="1152" decoding="async">
+        </picture>
         <div class="card-hud">
           <span class="hud-tag">CUERVO</span>
           <span class="hud-status glitching">ACTIVO</span>
@@ -399,8 +405,12 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
 
     <!-- DAIKERU CW -->
     <article class="hero-card" data-color="teal">
-      <div class="card-image-wrap card-no-image">
-        <span class="no-image-label">// SIN IMAGEN //</span>
+      <div class="card-image-wrap">
+        <picture>
+          <source type="image/avif" srcset="assets/main/DaikerucwGTA-480.avif?v=63992bf907e2 480w, assets/main/DaikerucwGTA-768.avif?v=34838a56c6ff 768w, assets/main/DaikerucwGTA-1024.avif?v=58be410a36f3 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+          <img src="assets/main/DaikerucwGTA-768.webp?v=6fcac6d99c0f" alt="Daikeru CW" loading="lazy" width="768" height="1152" decoding="async">
+        </picture>
         <div class="card-hud">
           <span class="hud-tag">LOBO</span>
           <span class="hud-status online">EN LÍNEA</span>
