@@ -1,7 +1,6 @@
 # Security.txt for daylorex.cl
 # Report vulnerabilities responsibly
 
-Contact: mailto:ariel.conejeros.munoz@hotmail.com
 Expires: 2027-12-31T23:59:00.000Z
 Encryption: https://daylorex.cl/pgp-key.txt
 Canonical: https://daylorex.cl/.well-known/security.txt
