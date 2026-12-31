@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b2330"><title>Camino a la Pawstral</title>
-<link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=entry-milestones-1"><script src="config.js" defer></script><script src="app.js?v=entry-milestones-1" defer></script>
 </head>
 <body>
 <main class="shell">
+<nav class="home-nav" aria-label="Navegación"><a class="button" href="https://daylorex.cl/">← Volver al Home</a></nav>
 <header class="hero">
 <div class="hero-copy"><div class="eyebrow">Bitácora de ahorro · 2027</div><h1>Camino a la<br><span>Pawstral</span></h1><p>Dos tripulantes, un destino. De diciembre a agosto.</p></div>
 <div class="crew"><img src="assets/rexus.png" alt="Rexus"><img src="assets/daikeru.png" alt="Daikeru"></div>
@@ -14,6 +15,10 @@
 <section class="treasure panel" aria-label="Ahorro total">
 <div><div class="eyebrow">Tesoro de la tripulación</div><strong id="total">$0</strong><span class="muted"> de $1.250.000 CLP</span></div>
 <div class="overall"><span id="totalPercent">0%</span><div class="bar"><i id="totalBar"></i></div><div class="muted" id="totalRemaining">Faltan $1.250.000</div></div>
+</section>
+<section class="panel milestones" id="entryMilestones" aria-label="Hitos de entrada" hidden>
+<div class="section-head"><div><h2>Hitos de la tripulación</h2><p>La primera misión: asegurar nuestras entradas.</p></div><span class="count" id="milestoneCount">0 de 3</span></div>
+<div class="milestone-grid" id="milestoneCards"></div>
 </section>
 <section class="profiles" id="profiles" aria-label="Avance individual"></section>
 <section class="panel schedule"><div class="section-head"><div><h2>Mapa de cuotas</h2><p>Marca la casilla cuando se haya guardado la cuota completa.</p></div><span class="count" id="paidCount">0 de 18 cuotas</span></div>
@@ -26,4 +31,8 @@
 </section>
 <footer>Plan personal, no afiliado a Pawstral. · <a href="https://pawstral.cl/" target="_blank" rel="noopener noreferrer">Sitio oficial</a></footer>
 </main>
+<dialog id="milestoneDialog" class="milestone-dialog" aria-labelledby="milestoneTitle" aria-describedby="milestoneMessage">
+<div id="celebrationParticles" class="celebration-particles" aria-hidden="true"></div>
+<div class="celebration-content"><div class="celebration-emblem" aria-hidden="true">★</div><div class="eyebrow">Hito desbloqueado</div><h2 id="milestoneTitle">¡OBJETIVO ALCANZADO!</h2><p id="milestoneMessage"></p><strong id="milestoneAmount"></strong><button id="milestoneClose" type="button" autofocus>¡Vamos, tripulación!</button></div>
+</dialog>
 </body></html>
