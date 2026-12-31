@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noai, noimageai">
     <title>LEGACY | Valiren Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box
@@ -155,11 +158,86 @@
         .game.survival .game-cover {
             object-position: center top
         }
+
+        /* Fondo compartido con el Home de Daylorex */
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 75%, #00ffff16, transparent 65%),
+                        radial-gradient(ellipse at 20% 25%, #ff00ff12, transparent 55%), #050508;
+            background-attachment: fixed;
+            font-family: 'Rajdhani', system-ui, sans-serif;
+        }
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        #particles-js canvas { display: block; }
+        .legacy-watermark {
+            position: fixed;
+            z-index: 0;
+            top: 53%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(84vw, 720px);
+            height: auto;
+            max-height: 58vh;
+            object-fit: contain;
+            opacity: .18;
+            pointer-events: none;
+            user-select: none;
+        }
+        header, main, footer { position: relative; z-index: 1; }
+        header {
+            background: #050508d9;
+            backdrop-filter: blur(12px);
+            align-items: center;
+        }
+        header a, h1, .eyebrow, .tag, .action {
+            font-family: 'Orbitron', system-ui, sans-serif;
+        }
+        header a:last-child {
+            border: 1px solid #00ffff55;
+            border-radius: 4px;
+            padding: .45rem .75rem;
+            font-size: .8rem;
+            letter-spacing: .05em;
+        }
+        header a:last-child:hover { background: #00ffff; color: #050508; }
+        main > p:not(.eyebrow) { color: #c3c3d3; font-size: 1.25rem; }
+        .game {
+            background: #0d0d12ed;
+            transition: border-color .25s, box-shadow .25s;
+        }
+        .game:hover, .game:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent);
+        }
+        .action { font-size: .82rem; letter-spacing: .04em; }
+        a:focus-visible, #motion:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        #motion {
+            position: fixed; right: 1rem; bottom: 1rem; z-index: 2;
+            padding: .55rem .8rem; border: 1px solid #00ffff55;
+            border-radius: 6px; color: #00ffff; background: #080814ed;
+            font: 600 .9rem Rajdhani, system-ui, sans-serif; cursor: pointer;
+        }
+        footer { padding-bottom: 4.5rem; }
+        @media (max-width: 600px) {
+            main { padding: 2.5rem 1rem; }
+            .legacy-watermark { width: 94vw; }
+            header { padding: .8rem 1rem; gap: .6rem; }
+            #motion { right: .6rem; bottom: .6rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
     </style>
 </head>
 
 <body>
-    <header><a href="../">DAYLOREX</a><a href="../">Volver al inicio</a></header>
+    <div id="particles-js" aria-hidden="true"></div>
+    <img class="legacy-watermark" src="/Hexencolors/logo-oscuro.png?v=f71e760526a0" alt="" aria-hidden="true" width="400" height="179" draggable="false">
+    <header><a href="https://daylorex.cl/">DAYLOREX</a><a href="https://daylorex.cl/">← Volver al Home</a></header>
+    <button type="button" id="motion" hidden aria-label="Animaciones"></button>
     <main>
         <p class="eyebrow">// ARCHIVO LEGACY //</p>
         <h1>Valiren Collection</h1>
@@ -190,6 +268,8 @@
         </section>
     </main>
     <footer>DAYLOREX · CYBERPAW DIVISION</footer>
+    <script defer src="/assets/main/particles.js?v=325d83499600" integrity="sha384-AWFROZ10DoeXcNjhoQe0agryexFsipZEA17Cde6/tknpOUacvUGk27vXQ2a6ljSt" crossorigin="anonymous"></script>
+    <script defer src="/assets/main/particles-config.js?v=72dccd02c14b"></script>
 </body>
 
 </html>
