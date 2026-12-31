@@ -119,7 +119,17 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
 
 /* ── HEROES GRID ───────────────────────────────── */
 .heroes-section{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:5rem 2rem;}
-.heroes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-auto-rows:1fr;gap:2.5rem;}
+.heroes-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(1.25rem,2.2vw,2.5rem);}
+.heroes-grid>.hero-card{grid-column:span 2;min-width:0;}
+.heroes-grid>.hero-card:nth-child(5){grid-column:3/span 2;}
+.heroes-grid>.hero-card:nth-child(6){grid-column:5/span 2;}
+@media(max-width:1023px){
+  .heroes-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .heroes-grid>.hero-card:nth-child(n){grid-column:auto;}
+}
+@media(max-width:600px){
+  .heroes-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;}
+}
 
 /* ── HERO CARD ─────────────────────────────────── */
 .hero-card{display:flex;flex-direction:column;height:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;overflow:hidden;
@@ -134,7 +144,7 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
 .hero-card[data-color="green"]:hover{border-color:var(--neon-green);box-shadow:0 0 30px rgba(0,255,136,0.25);}
 
 /* card image */
-.card-image-wrap{position:relative;overflow:hidden;height:280px;}
+.card-image-wrap{position:relative;overflow:hidden;height:280px;flex:none;}
 .card-image-wrap picture{display:block;height:100%;}
 .hud-tag,.hud-status{background:var(--bg);}
 .card-image-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(0.75) saturate(1.1);
@@ -219,7 +229,6 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
   .cyber-nav{padding:0.8rem 1.2rem;}
   .nav-links{gap:1rem;}
   .hero-title{font-size:clamp(2.2rem,8vw,4rem);}
-  .heroes-grid{grid-template-columns:1fr;}
   .card-image-wrap{height:220px;}
 }
 
@@ -303,12 +312,12 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
 <section id="heroes" class="heroes-section">
   <h2 class="section-title"><span class="bracket">[</span> ESCUADRÓN ACTIVO <span class="bracket">]</span></h2>
 
-  <div class="heroes-grid heroes-primary">
+  <div class="heroes-grid">
     <article class="hero-card" data-color="cyan">
       <div class="card-image-wrap">
         <picture>
           <source type="image/avif" srcset="assets/main/RexusGTA2-480.avif?v=4ff26915af4a 480w, assets/main/RexusGTA2-768.avif?v=14c8c70b759f 768w, assets/main/RexusGTA2-1024.avif?v=965688de86c0 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 600px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 3rem), (max-width: 1299px) calc(25vw - 2.5rem), 290px">
           <img src="assets/main/RexusGTA2-768.webp?v=e40cd342f502" alt="Rexus" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
@@ -333,7 +342,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       <div class="card-image-wrap">
         <picture>
           <source type="image/avif" srcset="assets/main/DaikerucsGTA-480.avif?v=01e4c81ea5ea 480w, assets/main/DaikerucsGTA-768.avif?v=51121840e7fb 768w, assets/main/DaikerucsGTA-1024.avif?v=0f9831f4b614 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 600px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 3rem), (max-width: 1299px) calc(25vw - 2.5rem), 290px">
           <img src="assets/main/DaikerucsGTA-768.webp?v=b22a6fc6da5e" alt="DaikeruCS" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
@@ -358,7 +367,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       <div class="card-image-wrap">
         <picture>
           <source type="image/avif" srcset="assets/main/NyloGTA-480.avif?v=c76effdca668 480w, assets/main/NyloGTA-768.avif?v=0e2ebb0d7fad 768w, assets/main/NyloGTA-1024.avif?v=1fa6dfdf18ba 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 600px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 3rem), (max-width: 1299px) calc(25vw - 2.5rem), 290px">
           <img src="assets/main/NyloGTA-768.webp?v=5ed3d92991f9" alt="Nylo" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
@@ -383,7 +392,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       <div class="card-image-wrap">
         <picture>
           <source type="image/avif" srcset="assets/main/DaikerucwGTA-480.avif?v=d8dc2f4bf7e4 480w, assets/main/DaikerucwGTA-768.avif?v=53d30ef9fcc0 768w, assets/main/DaikerucwGTA-1024.avif?v=d17a22e835d9 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 600px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 3rem), (max-width: 1299px) calc(25vw - 2.5rem), 290px">
           <img src="assets/main/DaikerucwGTA-768.webp?v=c1e3c4d026b7" alt="Daikeru CW" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
@@ -403,13 +412,11 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
         <blockquote class="card-quote">"No necesito pertenecer a un mundo. Me basta con no perderme a mí mismo."</blockquote>
       </div>
     </article>
-  </div>
-  <div class="heroes-grid heroes-secondary">
     <article class="hero-card" data-color="green">
       <div class="card-image-wrap">
         <picture>
           <source type="image/avif" srcset="assets/main/ClawGTA-480.avif?v=ed4307373d9c 480w, assets/main/ClawGTA-768.avif?v=5712e59ae120 768w, assets/main/ClawGTA-1024.avif?v=b5888877d519 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 600px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 3rem), (max-width: 1299px) calc(25vw - 2.5rem), 290px">
           <img src="assets/main/ClawGTA-768.webp?v=137618746ca7" alt="Claw" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
@@ -434,7 +441,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       <div class="card-image-wrap">
         <picture>
           <source type="image/avif" srcset="assets/main/HoomiGTA-480.avif?v=3d156511ebae 480w, assets/main/HoomiGTA-768.avif?v=abac6f34f079 768w, assets/main/HoomiGTA-1024.avif?v=69678583cbce 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 600px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 3rem), (max-width: 1299px) calc(25vw - 2.5rem), 290px">
           <img src="assets/main/HoomiGTA-768.webp?v=4008db45ed76" alt="Hoomi" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
