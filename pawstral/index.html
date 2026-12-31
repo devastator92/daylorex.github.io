@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2330"><title>Camino a la Pawstral</title>
+<link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+<div class="hero-copy"><div class="eyebrow">Bitácora de ahorro · 2027</div><h1>Camino a la<br><span>Pawstral</span></h1><p>Dos tripulantes, un destino. De diciembre a agosto.</p></div>
+<div class="crew"><img src="assets/rexus.png" alt="Rexus"><img src="assets/daikeru.png" alt="Daikeru"></div>
+</header>
+<section class="treasure panel" aria-label="Ahorro total">
+<div><div class="eyebrow">Tesoro de la tripulación</div><strong id="total">$0</strong><span class="muted"> de $1.250.000 CLP</span></div>
+<div class="overall"><span id="totalPercent">0%</span><div class="bar"><i id="totalBar"></i></div><div class="muted" id="totalRemaining">Faltan $1.250.000</div></div>
+</section>
+<section class="profiles" id="profiles" aria-label="Avance individual"></section>
+<section class="panel schedule"><div class="section-head"><div><h2>Mapa de cuotas</h2><p>Marca la casilla cuando se haya guardado la cuota completa.</p></div><span class="count" id="paidCount">0 de 18 cuotas</span></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mes</th><th scope="col">Objetivo</th><th scope="col">Cuota individual</th><th scope="col">Rexus</th><th scope="col">Daikeru</th></tr></thead><tbody id="months"></tbody><tfoot><tr><th colspan="2">Total por persona</th><td>$625.000</td><td id="rexFoot">$0</td><td id="daiFoot">$0</td></tr></tfoot></table></div>
+<p class="footnote">Plan estimado: entrada $300.000 por persona (marzo) y hotel $325.000 por persona (agosto). Los valores oficiales podrían cambiar.</p>
+</section>
+<section class="panel storage"><div><h2>Guardado de la bitácora</h2><p id="syncInfo" role="status" aria-live="polite">Cargando…</p></div>
+<div class="actions"><button id="refresh" hidden>Actualizar</button><button id="logout" hidden>Cerrar sesión</button><button id="export">Descargar respaldo</button><label class="button" id="importLabel">Restaurar respaldo<input type="file" id="import" accept=".json,application/json" hidden></label></div>
+<form id="login" hidden><p>Inicia sesión con una cuenta autorizada para ver y editar la bitácora compartida.</p><label>Correo<input type="email" id="email" required autocomplete="username"></label><label>Contraseña<input type="password" id="password" required autocomplete="current-password"></label><button type="submit">Entrar</button></form>
+</section>
+<footer>Plan personal, no afiliado a Pawstral. · <a href="https://pawstral.cl/" target="_blank" rel="noopener noreferrer">Sitio oficial</a></footer>
+</main>
+</body></html>
