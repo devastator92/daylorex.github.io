@@ -83,9 +83,10 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
   pointer-events:none;
 }
 .hero-content{position:relative;z-index:2;padding:0 1rem;}
-/* Marca de agua de la portada: logo oficial para fondo oscuro. */
-.hero-watermark{position:absolute;z-index:1;left:50%;top:58%;transform:translate(-50%,-50%);width:min(82vw,720px);height:auto;max-height:58vh;object-fit:contain;opacity:.18;pointer-events:none;user-select:none;}
-@media(max-width:480px){.hero-watermark{top:59%;width:94vw;opacity:.20;}}
+/* Logo de la portada: marca translúcida sin duplicar el título. */
+.hero-brand{margin:.35rem auto .5rem;line-height:0;}
+.hero-watermark{display:block;margin:0 auto;width:min(88vw,900px);height:auto;max-height:48vh;object-fit:contain;opacity:.36;pointer-events:none;user-select:none;}
+@media(max-width:480px){.hero-watermark{width:90vw;}}
 .hero-subtitle{font-family:'Orbitron',sans-serif;font-size:0.75rem;letter-spacing:0.3em;color:var(--neon-green);margin-bottom:1rem;
   text-shadow:0 0 6px var(--neon-green);}
 .hero-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(3rem,10vw,7rem);color:#fff;letter-spacing:0.15em;
