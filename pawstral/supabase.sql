@@ -25,4 +25,4 @@ using (exists (select 1 from public.pawstral_members m where m.user_id = (select
 with check (exists (select 1 from public.pawstral_members m where m.user_id = (select auth.uid())));
 -- IMPORTANTE: autoriza únicamente los dos UUID de Authentication > Users.
 -- Sustituye los UUID de ejemplo en las dos líneas y descoméntalas:
--- insert into public.pawstral_members(user_id) values ('UUID-REXUS'), ('UUID-DAIKERU') on conflict do nothing;
+insert into public.pawstral_members(user_id) values ('fa17f987-b9e8-43ea-b11e-9e67b4cf35a2'), ('8b0ca0a5-8925-465f-8de6-112ed327c93a') on conflict do nothing;
