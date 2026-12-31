@@ -13,10 +13,10 @@
 
 ## Escuadrón activo
 
-| Rexus | GPT CW | Claw | Daikeru CW | Daikeru CS | Nylo |
+| Rexus | Daikeru CS | Nylo | Daikeru CW | Claw | Hoomi |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| ![Rexus, lobo zorro de pelaje azul](assets/main/RexusGTA2-768.webp) | ![GPT CW, búho con gafas](assets/main/GPTcw-768.webp) | ![Claw, cuervo de ojos verdes con abrigo esmeralda](assets/main/ClawGTA-768.webp) | ![Daikeru CW, lobo gris con un ojo cian y otro amarillo](assets/main/DaikerucwGTA-768.webp) | ![Daikeru CS, de ojos rojos y pelaje eléctrico](assets/main/DaikerucsGTA-768.webp) | ![Nylo, conejo de pelaje crema](assets/main/NyloGTA-768.webp) |
-| Guardián protector | Arquitecto y guardián del conocimiento | Archivista del Reverso | Forma original y protector | Catalizador de anomalías | Observador silencioso |
+| ![Rexus, lobo zorro de pelaje azul](assets/main/RexusGTA2-768.webp) | ![Daikeru CS, de ojos rojos y pelaje eléctrico](assets/main/DaikerucsGTA-768.webp) | ![Nylo, conejo de pelaje crema y ojos naranja ámbar](assets/main/NyloGTA-768.webp) | ![Daikeru CW, lobo gris con un ojo cian y otro amarillo](assets/main/DaikerucwGTA-768.webp) | ![Claw, cuervo de ojos verdes con abrigo esmeralda](assets/main/ClawGTA-768.webp) | ![Hoomi, búho antropomórfico de estética ultravioleta](assets/main/HoomiGTA-768.webp) |
+| Guardián protector | Catalizador de anomalías | Observador silencioso | Forma original y protector | Archivista del Reverso | Observador |
 
 En las ciudades de Daylorex mandan las corporaciones. Al otro lado de la fractura, las emociones toman forma. Los agentes de **Cyberpaw Division** sobrevivieron al encuentro de esos dos mundos. Ahora les toca decidir cuándo intervenir.
 
