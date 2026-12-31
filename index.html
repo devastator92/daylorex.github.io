@@ -95,6 +95,9 @@ body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);ov
   pointer-events:none;
 }
 .hero-content{position:relative;z-index:2;padding:0 1rem;}
+/* Marca de agua de la portada: logo oficial para fondo oscuro. */
+.hero-watermark{position:absolute;z-index:1;left:50%;top:58%;transform:translate(-50%,-50%);width:min(82vw,720px);height:auto;max-height:58vh;object-fit:contain;opacity:.18;pointer-events:none;user-select:none;}
+@media(max-width:480px){.hero-watermark{top:59%;width:94vw;opacity:.20;}}
 .hero-subtitle{font-family:'Orbitron',sans-serif;font-size:0.75rem;letter-spacing:0.3em;color:var(--neon-green);margin-bottom:1rem;
   text-shadow:0 0 6px var(--neon-green);}
 .hero-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(3rem,10vw,7rem);color:#fff;letter-spacing:0.15em;
@@ -256,11 +259,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
   html:not([data-motion="on"]) :is(.glitch,.blink)::after,
   html:not([data-motion="on"]) .hud-status.glitching{animation:none;}
 }
-  .heroes-primary{grid-template-columns:repeat(4,minmax(0,1fr));}
-.heroes-secondary{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px;margin:2.5rem auto 0;}
-@media(max-width:1100px){.heroes-primary{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:768px){.heroes-primary,.heroes-secondary{grid-template-columns:1fr;}}
-</style>
+  </style>
   <link rel="icon" href="assets/main/favicon.ico?v=1d8efcd45f95" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,6 +288,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
 
 <!-- HERO SECTION -->
 <header class="hero">
+  <img class="hero-watermark" src="/Hexencolors/logo-oscuro.png?v=f71e760526a0" alt="" aria-hidden="true" width="400" height="179" draggable="false">
   <div class="hero-content">
     <p class="hero-subtitle">// CYBERPAW DIVISION — FURRY OPERATIVES //</p>
     <h1 class="hero-title glitch" data-text="DAYLOREX">DAYLOREX</h1>
