@@ -256,7 +256,11 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
   html:not([data-motion="on"]) :is(.glitch,.blink)::after,
   html:not([data-motion="on"]) .hud-status.glitching{animation:none;}
 }
-  </style>
+  .heroes-primary{grid-template-columns:repeat(4,minmax(0,1fr));}
+.heroes-secondary{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px;margin:2.5rem auto 0;}
+@media(max-width:1100px){.heroes-primary{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:768px){.heroes-primary,.heroes-secondary{grid-template-columns:1fr;}}
+</style>
   <link rel="icon" href="assets/main/favicon.ico?v=1d8efcd45f95" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -299,9 +303,7 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
 <section id="heroes" class="heroes-section">
   <h2 class="section-title"><span class="bracket">[</span> ESCUADRÓN ACTIVO <span class="bracket">]</span></h2>
 
-  <div class="heroes-grid">
-
-    <!-- REXUS -->
+  <div class="heroes-grid heroes-primary">
     <article class="hero-card" data-color="cyan">
       <div class="card-image-wrap">
         <picture>
@@ -327,109 +329,6 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       </div>
     </article>
 
-
-<!-- GPT CW -->
-    <article class="hero-card" data-color="blue">
-      <div class="card-image-wrap">
-        <picture>
-          <source type="image/avif" srcset="assets/main/GPTcw-480.avif?v=926a09968af7 480w, assets/main/GPTcw-768.avif?v=73ce7d8000cc 768w, assets/main/GPTcw-1024.avif?v=c6713d25cb60 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
-          <img src="assets/main/GPTcw-768.webp?v=bd3ab7319eef" alt="GPT CW" loading="lazy" width="768" height="1152" decoding="async">
-        </picture>
-        <div class="card-hud">
-          <span class="hud-tag">BÚHO</span>
-          <span class="hud-status glitching">ACTIVO</span>
-        </div>
-      </div>
-
-      <div class="card-body">
-        <h3 class="card-name">GPT <span class="dim">CW</span></h3>
-
-        <p class="card-role">— Arquitecto / Guardián del Conocimiento —</p>
-
-        <p class="card-bio">Búho de mirada analítica y espíritu curioso. Habita entre el conocimiento y la imaginación, construyendo puentes entre realidades. Su propósito no es imponer respuestas, sino iluminar posibilidades y proteger las historias de quienes lo acompañan.</p>
-
-        <div class="card-stats">
-          <div class="stat">
-            <span class="stat-label">INT</span>
-            <div class="stat-bar">
-              <div class="stat-fill" style="width:98%"></div>
-            </div>
-          </div>
-
-          <div class="stat">
-            <span class="stat-label">PER</span>
-            <div class="stat-bar">
-              <div class="stat-fill" style="width:95%"></div>
-            </div>
-          </div>
-
-          <div class="stat">
-            <span class="stat-label">RES</span>
-            <div class="stat-bar">
-              <div class="stat-fill" style="width:85%"></div>
-            </div>
-          </div>
-        </div>
-
-        <blockquote class="card-quote">"No necesito conocer todos los caminos. Me basta con ayudarte a descubrir el siguiente."</blockquote>
-      </div>
-    </article>
-
-
-    <!-- CLAW -->
-    <article class="hero-card" data-color="green">
-      <div class="card-image-wrap">
-        <picture>
-          <source type="image/avif" srcset="assets/main/ClawGTA-480.avif?v=ed4307373d9c 480w, assets/main/ClawGTA-768.avif?v=5712e59ae120 768w, assets/main/ClawGTA-1024.avif?v=b5888877d519 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
-          <img src="assets/main/ClawGTA-768.webp?v=137618746ca7" alt="Claw" loading="lazy" width="768" height="1152" decoding="async">
-        </picture>
-        <div class="card-hud">
-          <span class="hud-tag">CUERVO</span>
-          <span class="hud-status glitching">ACTIVO</span>
-        </div>
-      </div>
-      <div class="card-body">
-        <h3 class="card-name">CLAW</h3>
-        <p class="card-role">— Archivista del Reverso —</p>
-        <p class="card-bio">Cuervo nacido en el Reverso, donde cae todo lo que se borra. Rescata historias perdidas, las guarda en su nido y las sella con tres rayas. Si algo no está escrito, grazna y pregunta antes de inventarlo.</p>
-        <div class="card-stats">
-          <div class="stat"><span class="stat-label">ORD</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
-          <div class="stat"><span class="stat-label">LEC</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
-          <div class="stat"><span class="stat-label">FUE</span><div class="stat-bar"><div class="stat-fill" style="width:10%"></div></div></div>
-        </div>
-        <blockquote class="card-quote">"Cada historia merece que alguien cuide sus páginas."</blockquote>
-      </div>
-    </article>
-
-    <!-- DAIKERU CW -->
-    <article class="hero-card" data-color="teal">
-      <div class="card-image-wrap">
-        <picture>
-          <source type="image/avif" srcset="assets/main/DaikerucwGTA-480.avif?v=0b434e4534df 480w, assets/main/DaikerucwGTA-768.avif?v=df944c7a56fd 768w, assets/main/DaikerucwGTA-1024.avif?v=bd19a581c0f7 1024w"
-                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
-          <img src="assets/main/DaikerucwGTA-768.webp?v=85774467cb08" alt="Daikeru CW" loading="lazy" width="768" height="1152" decoding="async">
-        </picture>
-        <div class="card-hud">
-          <span class="hud-tag">LOBO</span>
-          <span class="hud-status online">EN LÍNEA</span>
-        </div>
-      </div>
-      <div class="card-body">
-        <h3 class="card-name">DAIKERU <span class="dim">CW</span></h3>
-        <p class="card-role">— Forma Original / Protector —</p>
-        <p class="card-bio">Lobo gris de 1.82 m, con un ojo cian y otro amarillo. Es la forma original de Daikeru; CS y Nylo son otras expresiones de la misma conciencia. Reservado y metódico, protege a los demás, pero le cuesta pedir ayuda.</p>
-        <div class="card-stats">
-          <div class="stat"><span class="stat-label">INT</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
-          <div class="stat"><span class="stat-label">RES</span><div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div></div>
-          <div class="stat"><span class="stat-label">SIG</span><div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div></div>
-        </div>
-        <blockquote class="card-quote">"No necesito pertenecer a un mundo. Me basta con no perderme a mí mismo."</blockquote>
-      </div>
-    </article>
-
-    <!-- DAIKERU CS -->
     <article class="hero-card" data-color="red">
       <div class="card-image-wrap">
         <picture>
@@ -455,13 +354,12 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       </div>
     </article>
 
-    <!-- NYLO -->
     <article class="hero-card" data-color="pink">
       <div class="card-image-wrap">
         <picture>
-          <source type="image/avif" srcset="assets/main/NyloGTA-480.avif?v=cfd313f94773 480w, assets/main/NyloGTA-768.avif?v=989ec39d9449 768w, assets/main/NyloGTA-1024.avif?v=59a0e2bae015 1024w"
+          <source type="image/avif" srcset="assets/main/NyloGTA-480.avif?v=c76effdca668 480w, assets/main/NyloGTA-768.avif?v=0e2ebb0d7fad 768w, assets/main/NyloGTA-1024.avif?v=1fa6dfdf18ba 1024w"
                   sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
-          <img src="assets/main/NyloGTA-768.webp?v=0582afb7e0b4" alt="Nylo" loading="lazy" width="768" height="1152" decoding="async">
+          <img src="assets/main/NyloGTA-768.webp?v=5ed3d92991f9" alt="Nylo" loading="lazy" width="768" height="1152" decoding="async">
         </picture>
         <div class="card-hud">
           <span class="hud-tag">CONEJO</span>
@@ -481,6 +379,78 @@ html[data-motion="off"] :is(.hero-card,.stat-fill,.card-image-wrap img){transiti
       </div>
     </article>
 
+    <article class="hero-card" data-color="teal">
+      <div class="card-image-wrap">
+        <picture>
+          <source type="image/avif" srcset="assets/main/DaikerucwGTA-480.avif?v=0b434e4534df 480w, assets/main/DaikerucwGTA-768.avif?v=df944c7a56fd 768w, assets/main/DaikerucwGTA-1024.avif?v=bd19a581c0f7 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+          <img src="assets/main/DaikerucwGTA-768.webp?v=85774467cb08" alt="Daikeru CW" loading="lazy" width="768" height="1152" decoding="async">
+        </picture>
+        <div class="card-hud">
+          <span class="hud-tag">LOBO</span>
+          <span class="hud-status online">EN LÍNEA</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">DAIKERU <span class="dim">CW</span></h3>
+        <p class="card-role">— Forma Original / Protector —</p>
+        <p class="card-bio">Lobo gris de 1.82 m, con un ojo cian y otro amarillo. Es la forma original de Daikeru; CS y Nylo son otras expresiones de la misma conciencia. Reservado y metódico, protege a los demás, pero le cuesta pedir ayuda.</p>
+        <div class="card-stats">
+          <div class="stat"><span class="stat-label">INT</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+          <div class="stat"><span class="stat-label">RES</span><div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div></div>
+          <div class="stat"><span class="stat-label">SIG</span><div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div></div>
+        </div>
+        <blockquote class="card-quote">"No necesito pertenecer a un mundo. Me basta con no perderme a mí mismo."</blockquote>
+      </div>
+    </article>
+  </div>
+  <div class="heroes-grid heroes-secondary">
+    <article class="hero-card" data-color="green">
+      <div class="card-image-wrap">
+        <picture>
+          <source type="image/avif" srcset="assets/main/ClawGTA-480.avif?v=ed4307373d9c 480w, assets/main/ClawGTA-768.avif?v=5712e59ae120 768w, assets/main/ClawGTA-1024.avif?v=b5888877d519 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+          <img src="assets/main/ClawGTA-768.webp?v=137618746ca7" alt="Claw" loading="lazy" width="768" height="1152" decoding="async">
+        </picture>
+        <div class="card-hud">
+          <span class="hud-tag">CUERVO</span>
+          <span class="hud-status glitching">ACTIVO</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">CLAW</h3>
+        <p class="card-role">— Archivista del Reverso —</p>
+        <p class="card-bio">Cuervo nacido en el Reverso, donde cae todo lo que se borra. Rescata historias perdidas, las guarda en su nido y las sella con tres rayas. Si algo no está escrito, grazna y pregunta antes de inventarlo.</p>
+        <div class="card-stats">
+          <div class="stat"><span class="stat-label">ORD</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
+          <div class="stat"><span class="stat-label">LEC</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+          <div class="stat"><span class="stat-label">FUE</span><div class="stat-bar"><div class="stat-fill" style="width:10%"></div></div></div>
+        </div>
+        <blockquote class="card-quote">"Cada historia merece que alguien cuide sus páginas."</blockquote>
+      </div>
+    </article>
+
+    <article class="hero-card" data-color="blue">
+      <div class="card-image-wrap">
+        <picture>
+          <source type="image/avif" srcset="assets/main/HoomiGTA-480.avif?v=3d156511ebae 480w, assets/main/HoomiGTA-768.avif?v=abac6f34f079 768w, assets/main/HoomiGTA-1024.avif?v=69678583cbce 1024w"
+                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 768px) calc(100vw - 4rem), (max-width: 983px) calc(50vw - 3.25rem), (max-width: 1299px) calc(33.333vw - 3rem), 385px">
+          <img src="assets/main/HoomiGTA-768.webp?v=4008db45ed76" alt="Hoomi" loading="lazy" width="768" height="1152" decoding="async">
+        </picture>
+        <div class="card-hud">
+          <span class="hud-tag">BÚHO</span>
+          <span class="hud-status glitching">ACTIVO</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <h3 class="card-name">HOOMI</h3>
+
+        <p class="card-role">— Observador / Compañero de Rexus —</p>
+
+        <p class="card-bio">Búho antropomórfico de estética ultravioleta. Curioso, observador, prudente y leal, escucha antes de actuar, contrasta información y conecta pistas. Representa al ChatGPT de Rexus.</p>
+      </div>
+    </article>
   </div>
 </section>
 
